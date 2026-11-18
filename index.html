@@ -3,21 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research projects by Hajeong Lee.">
+  <title>Hajeong Lee</title>
+  <meta name="description" content="Hajeong Lee — M.S. student at Hanyang University working on accurate 3D reconstruction from limited observations.">
   <link rel="canonical" href="https://hajeongx.github.io/">
-  <title>Research Projects</title>
+  <meta property="og:title" content="Hajeong Lee">
+  <meta property="og:description" content="Accurate 3D geometry from limited observations, with a focus on transparent and reflective surfaces.">
+  <meta property="og:image" content="https://hajeongx.github.io/assets/img/clearform_strip.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2735'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='26' fill='%237cc7f2' text-anchor='middle'%3EHL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
-    body{max-width:720px;margin:12vh auto;padding:0 20px;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#182438;background:#fff}
-    h1{font-size:28px;letter-spacing:-.02em;margin:0 0 24px}
-    a{color:#1f5fa8;text-decoration:none}a:hover{text-decoration:underline}
-    ul{padding-left:20px}li{margin:8px 0}
-    .desc{color:#5d6b80;font-size:15px}
+    :root{
+      --bg:#1f2c3d; --ink:#eaf1f8; --muted:#adbdcf; --faint:#91a5bb; --line:#314358;
+      --accent:#9fd3f7; --thumb:#eff4f8; --nav:rgba(31,44,61,.86);
+      --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+      color-scheme:dark;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 var(--font);letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:underline;text-decoration-color:#4b6380;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
+    a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+    img,video{display:block;max-width:100%}
+    main{max-width:760px;margin:0 auto;padding:0 20px}
+
+    nav{position:sticky;top:0;z-index:5;background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    nav div{max-width:720px;margin:0 auto;height:52px;display:flex;align-items:center;justify-content:space-between}
+    nav .me{font-weight:600;font-size:15px;text-decoration:none;letter-spacing:-.01em}
+    nav ul{list-style:none;display:flex;gap:20px;margin:0;padding:0;font-size:13.5px}
+    nav ul a{text-decoration:none;color:var(--muted)}
+    nav ul a:hover{color:var(--ink)}
+    @media (max-width:760px){ nav div{margin:0 20px} }
+    @media (max-width:440px){ nav ul{gap:14px;font-size:13px} nav ul .o{display:none} }
+    html{scroll-behavior:smooth;scroll-padding-top:64px}
+
+    /* news */
+    .news{list-style:none;margin:0;padding:0;font-size:14.5px}
+    .news li{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:4px 0}
+    .news time{color:var(--faint);font-variant-numeric:tabular-nums}
+
+    /* hero */
+    .hero{display:flex;gap:32px;align-items:flex-end;padding:56px 0 40px}
+    .hero img{width:140px;height:175px;object-fit:cover;object-position:center top;border-radius:10px;flex:none;box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(20,30,50,.25)}
+    .hero h1{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0}
+    .hero h1 span{font-size:15px;font-weight:400;color:var(--faint);margin-left:8px;letter-spacing:0}
+    .hero .sub{margin:8px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6}
+    .hero .links{display:flex;gap:18px;margin-top:14px;font-size:14px;font-weight:500}
+    .hero .links a{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .hero .links svg{width:15px;height:15px}
+    @media (max-width:560px){
+      .hero{flex-direction:column;align-items:flex-start;gap:20px;padding:36px 0 32px}
+      .hero img{width:116px;height:145px}
+      .hero h1{font-size:28px}
+    }
+
+    section{padding:32px 0;border-top:1px solid var(--line)}
+    .label{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--accent);margin:0 0 18px}
+    p{margin:0 0 12px}
+    .about p:last-child{margin:0}
+
+    /* featured */
+    .featured h3{font-size:18px;font-weight:600;line-height:1.4;letter-spacing:-.015em;margin:0 0 4px}
+    .featured h3 a{text-decoration:none}
+    .featured .au{font-size:14px;color:var(--muted);margin:0}
+    .featured .au b{color:var(--ink);font-weight:600}
+    figure{margin:18px 0 0}
+    figure video{width:100%;aspect-ratio:16/3;object-fit:cover;border-radius:8px;background:#000}
+    figure .cols{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12px;color:var(--faint);margin-top:6px}
+    .featured .desc{margin:16px 0 0;color:var(--ink)}
+
+    /* publications */
+    .pub{display:grid;grid-template-columns:160px 1fr;gap:22px;padding:12px 0;align-items:start}
+    .pub .thumb{aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--thumb);transition:transform .2s}
+    a.thumb:hover{transform:translateY(-2px)}
+    .pub .thumb img{width:100%;height:100%;object-fit:contain}
+    .pub h3{font-size:15.5px;font-weight:600;line-height:1.45;margin:0 0 3px;letter-spacing:-.01em}
+    .pub h3 a{text-decoration:none}
+    .pub .au,.pub .ve{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55}
+    .pub .au b{color:var(--ink);font-weight:600}
+    .pub .one{font-size:14px;margin:6px 0 0;line-height:1.55}
+    .ln{display:flex;gap:14px;font-size:13.5px;font-weight:500;margin-top:6px}
+    .ln a{color:var(--accent);text-decoration:none}
+    .ln a:hover{text-decoration:underline}
+    @media (max-width:560px){ .pub{grid-template-columns:1fr;gap:10px} .pub .thumb{max-width:300px} }
+
+
+    footer{max-width:720px;margin:0 auto;padding:24px 0 56px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+    @media (max-width:760px){ footer{margin:0 20px} }
   </style>
 </head>
 <body>
-  <h1>Research Projects</h1>
-  <ul>
-    <li><a href="./clearform/">ClearForm: Shared-Surface Gaussian Splatting for Transparent and Opaque Scenes</a></li>
-  </ul>
+<nav><div>
+  <a class="me" href="#top">Hajeong Lee</a>
+  <ul><li class="o"><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#news">News</a></li><li><a href="#publications">Publications</a></li></ul>
+</div></nav>
+<main id="top">
+  <header class="hero">
+    <img src="assets/img/profile.jpg" alt="Portrait of Hajeong Lee" width="140" height="175">
+    <div>
+      <h1>Hajeong Lee<span lang="ko">이하정</span></h1>
+      <p class="sub">M.S. student in Computer Science, Hanyang University<br>Advised by Prof. Jong-Il Park · Expected Feb. 2027</p>
+      <div class="links">
+        <a data-email href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        <a href="https://github.com/hajeongx"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/hajeong-lee-9b5a6b210/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <h2 class="label">About</h2>
+    <p>I work on 3D reconstruction, especially the gap between a scene that looks convincing and one whose geometry is actually correct. This becomes particularly challenging when images are ambiguous or misleading, as with transparent and reflective surfaces. I want to understand which geometric evidence we can trust, and how it should guide reconstruction.</p>
+    <p>In ClearForm, I identified that sharing transparency-dependent alpha weights between geometry and appearance weakens the geometry of transparent surfaces, and designed separate compositing paths that preserve the surface while the background still shows through. This is how I like to approach research: trace a failure to its underlying cause, then design a method around that understanding.</p>
+    <p>Looking ahead, I want to use pretrained and generative models to infer missing 3D structure from limited observations while preserving the geometry those observations support. In particular, I want to understand how their predictions should be refined when they conflict with that geometry. I am also interested in jointly modeling geometry, materials, and lighting through physically based models of reflection and refraction, to improve both reconstruction and rendering.</p>
+    <p>I am applying to Ph.D. programs for Fall 2027.</p>
+  </section>
+
+  <section class="featured" id="research">
+    <h2 class="label">Featured Research</h2>
+    <h3><a href="clearform/">ClearForm: Shared-Surface Gaussian Splatting for Transparent and Opaque Scenes</a></h3>
+    <p class="au"><b>Hajeong Lee</b>, Jong-Il Park · arXiv preprint, 2026</p>
+    <figure>
+      <video src="clearform/static/videos/results/front_scene3.mp4" poster="assets/img/clearform_strip.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ClearForm reconstruction of a glass box: rendering, depth and normal maps"></video>
+      <div class="cols"><span>Rendering</span><span>Depth</span><span>Normal</span></div>
+    </figure>
+    <p class="desc">Shared transparency-dependent alpha compositing weakens transparent-surface geometry while revealing background appearance, a conflict we identify as the Geometry–Appearance Compositing Dilemma (GACD). ClearForm separates geometry and appearance compositing over shared planar Gaussians, and its Dual-Evidence Lifecycle (DEL) retains primitives supported by either geometric or RGB evidence across views.</p>
+    <div class="ln"><a href="clearform/">Project page</a><a href="https://arxiv.org/abs/2611.10370">arXiv</a><a href="clearform/paper/clearform.pdf">PDF</a></div>
+  </section>
+
+  <section id="news">
+    <h2 class="label">News</h2>
+    <ul class="news">
+      <li><time>Nov. 2026</time><span>Released the preprint of “<a href="clearform/">ClearForm: Shared-Surface Gaussian Splatting for Transparent and Opaque Scenes</a>” on <a href="https://arxiv.org/abs/2611.10370">arXiv</a>.</span></li>
+      <li><time>Feb. 2026</time><span>Presented a poster titled “Adaptive-Dimensional Gaussian Splatting for Surface Reconstruction” at IPIU 2026.</span></li>
+      <li><time>Jan. 2026</time><span>Our paper “SAGE: Segmentation-Aware 3D Object Extraction from Single Images” was presented at IWAIT 2026.</span></li>
+      <li><time>Jan. 2025</time><span>Published “SaliencyMix+: Noise-Minimized Image Mixing Method with Saliency Map in Data Augmentation” in <i>IEEE Access</i>.</span></li>
+    </ul>
+  </section>
+
+  <section id="publications">
+    <h2 class="label">Publications</h2>
+
+    <article class="pub">
+      <div class="thumb"><img src="assets/img/adgs.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Adaptive-Dimensional Gaussian Splatting for Surface Reconstruction</h3>
+        <p class="au"><b>Hajeong Lee</b>, Jong-Il Park</p>
+        <p class="ve">IPIU 2026</p>
+        <p class="one">Explores how Gaussian representation affects surface reconstruction by allowing each primitive to adapt between a surface-aligned 2D disk and a volumetric 3D ellipsoid.</p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <a class="thumb" href="https://doi.org/10.1117/12.3102254"><img src="assets/img/sage.jpg" alt="" loading="lazy"></a>
+      <div>
+        <h3><a href="https://doi.org/10.1117/12.3102254">SAGE: Segmentation-Aware 3D Object Extraction from Single Images</a></h3>
+        <p class="au">Juyong Jeong, Sungrok Kwon, <b>Hajeong Lee</b>, Jong-Il Park</p>
+        <p class="ve">IWAIT 2026</p>
+        <p class="one">Projects 2D semantic labels onto a single-image VGGT point cloud and separates objects by per-class density clustering.</p>
+        <div class="ln"><a href="https://doi.org/10.1117/12.3102254">Paper</a></div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <a class="thumb" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12571752"><img src="assets/img/compression.jpg" alt="" loading="lazy"></a>
+      <div>
+        <h3><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12571752">Outlier-Based Block Quantization for 3D Gaussian Splat Compression</a></h3>
+        <p class="au">Hongchang Shin, <b>Hajeong Lee</b>, Gwangsoon Lee, Jong-Il Park, Hyungon Choo</p>
+        <p class="ve">KIBME Winter Conference 2025</p>
+        <p class="one">Separates outliers in Gaussian depth positions before block quantization to preserve quantization precision in a dynamic Gaussian Splatting compression pipeline.</p>
+        <div class="ln"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12571752">Paper</a></div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <a class="thumb" href="https://doi.org/10.1109/ACCESS.2025.3537083"><img src="assets/img/saliencymix.jpg" alt="" loading="lazy"></a>
+      <div>
+        <h3><a href="https://doi.org/10.1109/ACCESS.2025.3537083">SaliencyMix+: Noise-Minimized Image Mixing Method with Saliency Map in Data Augmentation</a></h3>
+        <p class="au"><b>Hajeong Lee</b>, Zhixiong Jin, Jiyoung Woo, Byeongjoon Noh</p>
+        <p class="ve">IEEE Access, 2025</p>
+        <p class="one">Selects salient patches across the whole batch and weights mixed labels by saliency rather than patch area.</p>
+        <div class="ln"><a href="https://doi.org/10.1109/ACCESS.2025.3537083">Paper</a><a href="https://github.com/hajeongx/SaliencyMixPlus">Code</a></div>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<footer>© 2026 Hajeong Lee</footer>
+
+<script>
+  // Email is assembled at runtime to keep it away from simple scrapers.
+  const email = ['hajeonglee25', 'hanyang.ac.kr'].join('@');
+  document.querySelectorAll('[data-email]').forEach(a => a.href = 'mailto:' + email);
+</script>
 </body>
 </html>
