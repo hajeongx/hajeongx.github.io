@@ -9,18 +9,18 @@
   <meta property="og:title" content="Hajeong Lee">
   <meta property="og:description" content="Accurate 3D geometry from limited observations, with a focus on transparent and reflective surfaces.">
   <meta property="og:image" content="https://hajeongx.github.io/assets/img/clearform_strip.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2735'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='26' fill='%237cc7f2' text-anchor='middle'%3EHL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a24'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='26' fill='%23f0b97c' text-anchor='middle'%3EHL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root{
-      --bg:#1f2c3d; --ink:#eaf1f8; --muted:#adbdcf; --faint:#91a5bb; --line:#314358;
-      --accent:#9fd3f7; --thumb:#eff4f8; --nav:rgba(31,44,61,.86);
+      --bg:#1b1a24; --ink:#efe9e4; --muted:#b9b0b4; --faint:#8f8790; --line:#2f2c3a;
+      --accent:#f0b97c; --thumb:#f3efe9; --nav:rgba(27,26,36,.86);
       --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
       color-scheme:dark;
     }
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 var(--font);letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:underline;text-decoration-color:#4b6380;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
+    a{color:inherit;text-decoration:underline;text-decoration-color:#4d4656;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
     a:hover{color:var(--accent);text-decoration-color:var(--accent)}
     img,video{display:block;max-width:100%}
     main{max-width:760px;margin:0 auto;padding:0 20px}
@@ -42,7 +42,7 @@
 
     /* hero */
     .hero{display:flex;gap:32px;align-items:flex-end;padding:56px 0 40px}
-    .hero img{width:140px;height:175px;object-fit:cover;object-position:center top;border-radius:10px;flex:none;box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(20,30,50,.25)}
+    .hero img{width:140px;height:175px;object-fit:cover;object-position:center top;border-radius:10px;flex:none;box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(10,8,16,.35)}
     .hero h1{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0}
     .hero h1 span{font-size:15px;font-weight:400;color:var(--faint);margin-left:8px;letter-spacing:0}
     .hero .sub{margin:8px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6}
@@ -111,10 +111,9 @@
 
   <section class="about" id="about">
     <h2 class="label">About</h2>
-    <p>I work on 3D reconstruction, especially the gap between a scene that looks convincing and one whose geometry is actually correct. This becomes particularly challenging when images are ambiguous or misleading, as with transparent and reflective surfaces. I want to understand which geometric evidence we can trust, and how it should guide reconstruction.</p>
-    <p>In ClearForm, I identified that sharing transparency-dependent alpha weights between geometry and appearance weakens the geometry of transparent surfaces, and designed separate compositing paths that preserve the surface while the background still shows through. This is how I like to approach research: trace a failure to its underlying cause, then design a method around that understanding.</p>
-    <p>Looking ahead, I want to use pretrained and generative models to infer missing 3D structure from limited observations while preserving the geometry those observations support. In particular, I want to understand how their predictions should be refined when they conflict with that geometry. I am also interested in jointly modeling geometry, materials, and lighting through physically based models of reflection and refraction, to improve both reconstruction and rendering.</p>
-    <p>I am applying to Ph.D. programs for Fall 2027.</p>
+    <p>I enjoy making things and figuring out how they work. I used to draw, trying to capture things as realistically as possible. I also like paintings where light sets the mood of a scene. I find a similar appeal in 3D vision and graphics.</p>
+    <p>My research focuses on geometrically faithful 3D reconstruction. I’m interested in the gap between visual plausibility and geometric accuracy. I want to explore how pretrained and generative models, multi-view geometry, and physical principles can work together toward generalizable and reliable 3D reconstruction from limited observations. I’m also interested in the joint estimation of geometry, materials, and lighting, particularly in reflective and transparent scenes.</p>
+    <p>I’m currently applying to Ph.D. programs for Fall 2027.</p>
   </section>
 
   <section class="featured" id="research">
